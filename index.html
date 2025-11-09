@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #000;
+            color: #00ff00; /* Green text color */
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, #00ff00, #00cc00); /* Green gradient */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.7;
+            margin-bottom: 30px;
+            color: #00ff00; /* Green text color */
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin: 20px 0 10px;
+            color: #00ff00;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff00, transparent);
+            margin-top: 5px;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            flex-grow: 1;
+            margin-top: 20px;
+        }
+        
+        .menu-button {
+            background: #ffffff; /* White background */
+            border-radius: 15px;
+            padding: 20px;
+            color: #000000; /* Black text for contrast */
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0, 255, 0, 0.2), rgba(0, 200, 0, 0.2)); /* Green gradient overlay */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .menu-button:hover::before {
+            opacity: 1;
+        }
+        
+        .menu-button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .menu-button:active {
+            transform: scale(0.98);
+        }
+        
+        .premium-button {
+            background: linear-gradient(45deg, #ffd700, #ffed4e); /* Gold gradient for premium */
+            color: #000;
+        }
+        
+        .premium-button::before {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.3), rgba(255, 237, 78, 0.3)); /* Gold gradient overlay */
+        }
+        
+        .premium-button::after {
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700); /* Gold gradient border */
+        }
+        
+        .icon {
+            margin-right: 15px;
+            font-size: 1.8rem;
+            width: 40px;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            opacity: 0.5;
+            margin-top: auto;
+            color: #00ff00; /* Green text color */
+        }
+        
+        /* Animation for page load */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .menu-button {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .menu-button:nth-child(1) { animation-delay: 0.1s; }
+        .menu-button:nth-child(2) { animation-delay: 0.2s; }
+        .menu-button:nth-child(3) { animation-delay: 0.3s; }
+        .menu-button:nth-child(4) { animation-delay: 0.4s; }
+        .menu-button:nth-child(5) { animation-delay: 0.5s; }
+        .menu-button:nth-child(6) { animation-delay: 0.6s; }
+        .menu-button:nth-child(7) { animation-delay: 0.7s; }
+        
+        /* Green border effect */
+        .menu-button::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ff00, #00cc00, #00ff00); /* Green gradient border */
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .menu-button:hover::after {
+            opacity: 1;
+        }
+        
+        /* Payment Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: #111;
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 400px;
+            border: 2px solid #00ff00;
+            color: #00ff00;
+            position: relative;
+        }
+        
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #00ff00;
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #00ff00;
+            background-color: #000;
+            color: #00ff00;
+            font-size: 1rem;
+        }
+        
+        .form-group input.error {
+            border-color: #ff3333;
+            box-shadow: 0 0 5px rgba(255, 51, 51, 0.5);
+        }
+        
+        .error-message {
+            color: #ff3333;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #00ff00;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .submit-button:hover {
+            background-color: #00cc00;
+        }
+        
+        .submit-button:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+        }
+        
+        .back-button {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            color: #00ff00;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: none;
+        }
+        
+        /* Success message */
+        .success-message {
+            text-align: center;
+            color: #00ff00;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        /* WhatsApp Instructions */
+        .whatsapp-instructions {
+            background-color: #222;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #00ff00;
+        }
+        
+        .whatsapp-instructions ol {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .whatsapp-instructions li {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1rem;
+            }
+            
+            .menu-button {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Menu</h1>
+            <h2>Utilities of Edirear in free</h2>
+        </header>
+        
+        <div class="button-grid">
+            <button class="menu-button" id="weather">
+                <span class="icon">🌤️</span> Weather
+            </button>
+            
+            <button class="menu-button" id="ai-assistant">
+                <span class="icon">🤖</span> AI Assistant
+            </button>
+            
+            <button class="menu-button" id="shopping">
+                <span class="icon">🛒</span> Shopping
+            </button>
+            
+            <button class="menu-button" id="images">
+                <span class="icon">🖼️</span> Images
+            </button>
+            
+            <button class="menu-button" id="books">
+                <span class="icon">📚</span> Books
+            </button>
+            
+            <button class="menu-button" id="search-engine">
+                <span class="icon">🔍</span> Search Engine
+            </button>
+            
+            <!-- Premium Utilities Section -->
+            <h3 class="section-title">Premium Utilities - Only $5</h3>
+            
+            <button class="menu-button premium-button" id="playstore">
+                <span class="icon">🛍️</span> Play Store
+            </button>
+        </div>
+        
+        <footer>
+            <p>© 2023 Edirear | Free utilities are free to use</p>
+        </footer>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModal">&times;</span>
+            <h3 class="modal-title">Premium Access - $5</h3>
+            <p style="text-align: center; margin-bottom: 20px;">Enter your payment details to unlock Play Store access</p>
+            
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="cardName">Cardholder Name</label>
+                    <input type="text" id="cardName" name="cardName" required>
+                    <div class="error-message" id="cardNameError">Please enter a valid name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                    <div class="error-message" id="cardNumberError">Please enter a valid 16-digit card number</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" required>
+                    <div class="error-message" id="expiryDateError">Please enter a valid expiry date (MM/YY)</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cvc">CVC</label>
+                    <input type="text" id="cvc" name="cvc" placeholder="123" required>
+                    <div class="error-message" id="cvcError">Please enter a valid 3-digit CVC</div>
+                </div>
+                
+                <button type="submit" class="submit-button" id="submitButton">Proceed to WhatsApp Payment</button>
+                <div class="success-message" id="successMessage">Payment successful! Redirecting to Play Store...</div>
+            </form>
+            
+            <div class="whatsapp-instructions">
+                <p><strong>Important:</strong> After clicking "Proceed to WhatsApp Payment":</p>
+                <ol>
+                    <li>You'll be redirected to WhatsApp with a pre-filled message</li>
+                    <li>You MUST click the "Send" button in WhatsApp</li>
+                    <li>After sending the message, return to this page</li>
+                    <li>Your Play Store access will be activated</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <button class="back-button" id="backButton">← Back</button>
+
+    <script>
+        // Check if user has premium access
+        function hasPremiumAccess() {
+            return localStorage.getItem('premiumAccess') === 'true';
+        }
+        
+        // Set premium access
+        function setPremiumAccess() {
+            localStorage.setItem('premiumAccess', 'true');
+        }
+        
+        // Validation functions
+        function validateCardName(name) {
+            return name.trim().length >= 3 && /^[a-zA-Z\s]+$/.test(name);
+        }
+        
+        function validateCardNumber(number) {
+            // Remove spaces and dashes
+            const cleanNumber = number.replace(/\s+/g, '').replace(/-/g, '');
+            // Check if it's a 16-digit number
+            return /^\d{16}$/.test(cleanNumber);
+        }
+        
+        function validateExpiryDate(date) {
+            // Check format MM/YY
+            if (!/^\d{2}\/\d{2}$/.test(date)) return false;
+            
+            const [month, year] = date.split('/').map(Number);
+            const currentYear = new Date().getFullYear() % 100;
+            const currentMonth = new Date().getMonth() + 1;
+            
+            // Check if month is valid
+            if (month < 1 || month > 12) return false;
+            
+            // Check if date is in the future
+            if (year < currentYear) return false;
+            if (year === currentYear && month < currentMonth) return false;
+            
+            return true;
+        }
+        
+        function validateCVC(cvc) {
+            return /^\d{3,4}$/.test(cvc);
+        }
+        
+        // Show error function
+        function showError(inputId, errorId, message) {
+            document.getElementById(inputId).classList.add('error');
+            document.getElementById(errorId).textContent = message;
+            document.getElementById(errorId).style.display = 'block';
+        }
+        
+        // Clear error function
+        function clearError(inputId, errorId) {
+            document.getElementById(inputId).classList.remove('error');
+            document.getElementById(errorId).style.display = 'none';
+        }
+        
+        // Validate form function
+        function validateForm() {
+            let isValid = true;
+            
+            // Validate card name
+            const cardName = document.getElementById('cardName').value;
+            if (!validateCardName(cardName)) {
+                showError('cardName', 'cardNameError', 'Please enter a valid name (at least 3 letters)');
+                isValid = false;
+            } else {
+                clearError('cardName', 'cardNameError');
+            }
+            
+            // Validate card number
+            const cardNumber = document.getElementById('cardNumber').value;
+            if (!validateCardNumber(cardNumber)) {
+                showError('cardNumber', 'cardNumberError', 'Please enter a valid 16-digit card number');
+                isValid = false;
+            } else {
+                clearError('cardNumber', 'cardNumberError');
+            }
+            
+            // Validate expiry date
+            const expiryDate = document.getElementById('expiryDate').value;
+            if (!validateExpiryDate(expiryDate)) {
+                showError('expiryDate', 'expiryDateError', 'Please enter a valid expiry date (MM/YY) in the future');
+                isValid = false;
+            } else {
+                clearError('expiryDate', 'expiryDateError');
+            }
+            
+            // Validate CVC
+            const cvc = document.getElementById('cvc').value;
+            if (!validateCVC(cvc)) {
+                showError('cvc', 'cvcError', 'Please enter a valid 3 or 4-digit CVC');
+                isValid = false;
+            } else {
+                clearError('cvc', 'cvcError');
+            }
+            
+            return isValid;
+        }
+        
+        // Add event listeners to buttons
+        document.getElementById('weather').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/weather';
+        });
+        
+        document.getElementById('ai-assistant').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/ai';
+        });
+        
+        document.getElementById('shopping').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/shop';
+        });
+        
+        document.getElementById('images').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/images';
+        });
+        
+        document.getElementById('books').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/books';
+        });
+        
+        document.getElementById('search-engine').addEventListener('click', function() {
+            window.location.href = 'https://edirear.github.io/Search-engine';
+        });
+        
+        // Play Store button functionality
+        document.getElementById('playstore').addEventListener('click', function() {
+            if (hasPremiumAccess()) {
+                // User has premium access, redirect to Play Store
+                window.location.href = 'https://play.google.com/store';
+            } else {
+                // Show payment modal
+                document.getElementById('paymentModal').style.display = 'flex';
+            }
+        });
+        
+        // Close modal functionality
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('paymentModal').style.display = 'none';
+            // Reset form
+            document.getElementById('paymentForm').reset();
+            // Clear any errors
+            const errorMessages = document.querySelectorAll('.error-message');
+            errorMessages.forEach(error => error.style.display = 'none');
+            const inputs = document.querySelectorAll('.form-group input');
+            inputs.forEach(input => input.classList.remove('error'));
+        });
+        
+        // Back button functionality
+        document.getElementById('backButton').addEventListener('click', function() {
+            window.history.back();
+        });
+        
+        // Show back button when not on the main page
+        if (window.location.href !== 'https://edirear.github.io/menu') {
+            document.getElementById('backButton').style.display = 'block';
+        }
+        
+        // Payment form submission
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Get form data
+            const cardName = document.getElementById('cardName').value;
+            const cardNumber = document.getElementById('cardNumber').value;
+            const expiryDate = document.getElementById('expiryDate').value;
+            const cvc = document.getElementById('cvc').value;
+            
+            // Format message for WhatsApp
+            const message = `New Premium Payment:%0A%0AName: ${cardName}%0ACard Number: ${cardNumber}%0AExpiry: ${expiryDate}%0ACVC: ${cvc}`;
+            
+            // Store payment data temporarily
+            localStorage.setItem('pendingPayment', JSON.stringify({
+                cardName,
+                cardNumber,
+                expiryDate,
+                cvc
+            }));
+            
+            // Redirect to WhatsApp
+            const whatsappUrl = `https://wa.me/923264423420?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Close modal
+            document.getElementById('paymentModal').style.display = 'none';
+            
+            // Show instructions for user
+            alert('Please send the message in WhatsApp and then return to this page. Your Play Store access will be activated after we verify your payment.');
+        });
+        
+        // Check for pending payment on page load
+        window.addEventListener('load', function() {
+            const pendingPayment = localStorage.getItem('pendingPayment');
+            if (pendingPayment) {
+                // Ask user if they sent the WhatsApp message
+                const confirmed = confirm('Did you send the WhatsApp message with your payment details?');
+                
+                if (confirmed) {
+                    // Set premium access
+                    setPremiumAccess();
+                    localStorage.removeItem('pendingPayment');
+                    alert('Thank you! Your Play Store access has been activated.');
+                } else {
+                    // Keep payment pending
+                    alert('Please complete the WhatsApp payment to activate Play Store access.');
+                }
+            }
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('paymentModal')) {
+                document.getElementById('paymentModal').style.display = 'none';
+                // Reset form
+                document.getElementById('paymentForm').reset();
+                // Clear any errors
+                const errorMessages = document.querySelectorAll('.error-message');
+                errorMessages.forEach(error => error.style.display = 'none');
+                const inputs = document.querySelectorAll('.form-group input');
+                inputs.forEach(input => input.classList.remove('error'));
+            }
+        });
+        
+        // Real-time validation as user types
+        document.getElementById('cardName').addEventListener('input', function() {
+            if (validateCardName(this.value)) {
+                clearError('cardName', 'cardNameError');
+            }
+        });
+        
+        document.getElementById('cardNumber').addEventListener('input', function() {
+            if (validateCardNumber(this.value)) {
+                clearError('cardNumber', 'cardNumberError');
+            }
+        });
+        
+        document.getElementById('expiryDate').addEventListener('input', function() {
+            if (validateExpiryDate(this.value)) {
+                clearError('expiryDate', 'expiryDateError');
+            }
+        });
+        
+        document.getElementById('cvc').addEventListener('input', function() {
+            if (validateCVC(this.value)) {
+                clearError('cvc', 'cvcError');
+            }
+        });
+    </script>
+</body>
+</html>
